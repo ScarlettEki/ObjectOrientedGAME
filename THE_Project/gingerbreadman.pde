@@ -28,8 +28,8 @@ class Ginger {
   //IsMouseOver boolean value, if the mouse is over the gingerbread man, will lose game
   //the shape of the gingercread man is a crossing
   boolean IsMouseOver(){
-    if (mouseX < position.x + 50 && mouseX > position.x - 50 && mouseY < position.y + 205 && mouseY > position.y - 200 ||
-    mouseX > position.x - 200 && mouseX < position.x + 200 && mouseY > position.y - 75 && mouseY < position.y - 35) {
+    if (mouseX < position.x + 50 + 300 && mouseX > position.x - 50 + 300 && mouseY < position.y + 205 + 300 && mouseY > position.y - 200 + 300||
+    mouseX > position.x - 200 + 300 && mouseX < position.x + 200 + 300 && mouseY > position.y - 75 + 300 && mouseY < position.y - 35 + 300) {
       return true;
     }else {
       return false;

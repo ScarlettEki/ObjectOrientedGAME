@@ -23,7 +23,7 @@ class Target {
   
   //ismouseover, adjust if the mouse is over the target
   boolean IsMouseOver() {
-    if (mouseX > position.x - size/2 && mouseX < position.x + size/2 && mouseY > position.y - size/2 && mouseY < position.y + size/2) {
+    if (mouseX > position.x - size/2 + 300 && mouseX < position.x + size/2 + 300 && mouseY > position.y - size/2 + 300 && mouseY < position.y + size/2 + 300) {
       return true;
     } else {
       return false;
