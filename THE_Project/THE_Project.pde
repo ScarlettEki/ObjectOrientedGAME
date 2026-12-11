@@ -41,6 +41,8 @@ void draw(){
   }
   
   popMatrix();
+  
+  //draw the gun
 }
 
 //if the mouse clicked the target, the target disappear

@@ -12,18 +12,25 @@ class Ginger {
   //display function
   void display(){
     fill(149, 83, 20);
-    ellipse(position.x, position.y - 150, 100, 100);
+    ellipse(position.x, position.y - 130, 100, 100);
     //the body
     rectMode(CENTER);
-    rect(position.x, position.y + 15, 100, 180);
+    rect(position.x, position.y + 15, 100, 190);
     //legs
     rect(position.x - 30, position.y + 155, 40, 100);
     rect(position.x + 30, position.y + 155, 40, 100);
     //the arms
-    rect(position.x + 125, position.y - 55, 150, 40);
-    rect(position.x - 125, position.y - 55, 150, 40);
+    rect(position.x + 125, position.y - 55, 150, 50);
+    rect(position.x - 125, position.y - 55, 150, 50);
     //neck
-    rect(position.x, position.y - 100, 30, 50);
+    rect(position.x, position.y - 100, 50, 50);
+    
+    //add decoration
+    //eys and buttons and smile face and shirt
+    fill(255);
+    ellipse(position.x - 20, position.y - 150, 20, 20);
+    ellipse(position.x + 20, position.y - 150, 20, 20);
+    
   }
   //IsMouseOver boolean value, if the mouse is over the gingerbread man, will lose game
   //the shape of the gingercread man is a crossing
