@@ -27,6 +27,11 @@ void draw(){
   fill(178, 141, 83);
   circle(300, 300, 500); 
   
+  //rotation
+  pushMatrix();
+  translate(width/2, height/2);
+  rotate(frameCount/100.0);
+  
   //display the gingerbreadman
   ginger.display();
   
@@ -34,6 +39,8 @@ void draw(){
   for (int i = 0; i < targets.size(); i++) {
     targets.get(i).display();
   }
+  
+  popMatrix();
 }
 
 //if the mouse clicked the target, the target disappear
