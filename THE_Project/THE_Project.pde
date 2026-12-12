@@ -29,14 +29,27 @@ void setup(){
   //declare the level selection buttons
   easygreen = new Button(150, 450, 150, 75, color(0, 255, 0));
   hardred = new Button(450, 450, 150, 75, color(255, 0, 0));
+  
+  //use restart to set the level
+  restart(level);//also the initial setup
 }
 
-void draw(){
+//use a function to restart the game
+void restart(int chosedlevel){
+  level = chosedlevel;//use the chosed level
   
-  //the play statement
-  if (IsPlaying == 0){
-    //setup the backgroud
-    //initializing the structure and shapes, build a foundation for making objects
+  //erase all the targets on the canvas and add new targets 
+  for (int i = 0; i < targets.size(); i++) {
+    targets.add(new Target());
+  }
+
+  IsPlaying = 0;//set the gamemode back to playing
+}
+
+  
+//make a function to draw the background
+void drawBG(){
+  //initializing the structure and shapes, build a foundation for making objects
     background(33, 95, 50);
     noStroke();
     //decorate the background
@@ -62,6 +75,15 @@ void draw(){
       targets.get(i).display();
     }
     popMatrix();
+}
+
+  
+void draw(){
+  
+  //the play statement
+  if (IsPlaying == 0){
+    //setup the backgroud
+    drawBG();
     
     //the winning condition
     if (IsPlaying == 0 && targets.size() == 0) {
@@ -70,7 +92,8 @@ void draw(){
     
     
     
-  }else {//the level buttons
+  }else {
+    //the level buttons
     easygreen.display();
     hardred.display();
     
@@ -104,9 +127,9 @@ void mousePressed(){
   if (mousePressed == true){
     if (IsPlaying != 0){
       if (easygreen.IsMouseOver() == true){
-        level = 1;//the ratate speed is lower
+        restart(1);//the ratate speed is lower
       }else if(hardred.IsMouseOver() == true){
-        level = 2;//the rotate speed is higher
+        restart(2);//the rotate speed is higher
       }//restart the game with selected game level
       IsPlaying = 0;//set the gamestate back to playing
     }
