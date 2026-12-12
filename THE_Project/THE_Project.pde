@@ -6,8 +6,10 @@ Ginger ginger;
 boolean IsPlaying = true;//the game statement
 PopWindow win;
 PopWindow lose;
+int IsWinning = 0; // winningstatement
+Button easygreen;//level choice buttons
+Button hardred;
 int level = 1;
-int IsWinning = 0;
 
 //my assignment setup
 void setup(){
@@ -25,6 +27,9 @@ void setup(){
   //declare the popwindows
   lose = new PopWindow("You Lose");
   win = new PopWindow("Merry Christmas");
+  //declare the level selection buttons
+  easygreen = new Button(150, 450, 150, 75, color(0, 255, 0));
+  hardred = new Button(450, 450, 150, 75, color(255, 0, 0));
 }
 
 void draw(){
@@ -42,12 +47,12 @@ void draw(){
     
     //rotation
     pushMatrix();
+    translate(width/2, height/2);
     if (level == 1){
       rotateSpeed = 150.0;
     } else if (level == 2){
       rotateSpeed = 100.0;
-    }
-    translate(width/2, height/2);
+    }//set the play speed
     rotate(frameCount/rotateSpeed);
     
     //display the gingerbreadman
@@ -74,7 +79,8 @@ void draw(){
       win.display();
     }
   }else if (IsPlaying == false){//the level buttons
-    
+    easygreen.display();
+    hardred.display();
   }
 }
 
@@ -94,6 +100,17 @@ void mouseClicked() {
 }
 
 //the button actions
-//void mousePressed(){
+void mousePressed(){
   //chose different game level
-  
+  if (mousePressed == true){
+    if (IsPlaying == false){
+      if (easygreen.IsMouseOver() == true){
+        level = 1;//the ratate speed is lower
+      }else if(hardred.IsMouseOver() == true){
+        level = 2;//the rotate speed is higher
+      }
+    }
+    //restart the game with selected game level
+    IsPlaying = true;
+  }
+}
