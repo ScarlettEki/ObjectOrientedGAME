@@ -7,7 +7,7 @@ class Target {
   
   //constructor
   Target () {
-    position =  new PVector(random(50 - 300, 550 - 300), random(50 - 300, 550 - 300));
+    position =  new PVector(random(75 - 300, 525 - 300), random(75 - 300, 525 - 300));
     size =  random(30, 50);
     col =  color(random(255), random(255), random(255));
     //angle = frameCount/rotateSpeed;

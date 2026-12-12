@@ -67,11 +67,14 @@ void draw(){
     
     //display different popwindow in different states
     if (IsWinning == 2){
-      //IsPlaying = false;
+      IsPlaying = false;
       lose.display();
     }else if(IsWinning == 1){
+      IsPlaying = false;
       win.display();
     }
+  }else if (IsPlaying == false){//the level buttons
+    
   }
 }
 
