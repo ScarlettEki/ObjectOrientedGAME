@@ -24,6 +24,8 @@ void draw(){
   //initializing the structure and shapes, build a foundation for making objects
   background(33, 95, 50);
   noStroke();
+  //decorate the background
+  
   fill(178, 141, 83);
   circle(300, 300, 500); 
   

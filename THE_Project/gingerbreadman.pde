@@ -30,7 +30,30 @@ class Ginger {
     fill(255);
     ellipse(position.x - 20, position.y - 150, 20, 20);
     ellipse(position.x + 20, position.y - 150, 20, 20);
-    
+    //smile!!!
+    fill(229, 125, 149);
+    rect(position.x - 20, position.y - 120, 20, 20);
+    rect(position.x + 20, position.y - 120, 20, 20);
+    rect(position.x - 15, position.y - 110, 20, 20);
+    rect(position.x + 15, position.y - 110, 20, 20);
+    rect(position.x, position.y - 105, 20, 20);
+    //buttons!
+    fill(157, 89, 183);
+    ellipse(position.x, position.y - 40, 30, 30);
+    ellipse(position.x, position.y, 30, 30);
+    ellipse(position.x, position.y + 40, 30, 30);
+    //shirt
+    fill(255);
+    rect(position.x + 165, position.y - 55, 25, 50);
+    rect(position.x - 165, position.y - 55, 25, 50);
+    rect(position.x, position.y + 65, 100, 20);
+    rect(position.x - 30, position.y + 180, 40, 25);
+    rect(position.x + 30, position.y + 180, 40, 25);
+    //ribbons
+    fill(255, 47 , 60);
+    ellipse(position.x, position.y - 60, 20, 20);
+    triangle(position.x, position.y - 60, position.x + 30, position.y - 80, position.x + 30, position.y - 40);
+    triangle(position.x, position.y - 60, position.x - 30, position.y - 80, position.x - 30, position.y - 40);
   }
   //IsMouseOver boolean value, if the mouse is over the gingerbread man, will lose game
   //the shape of the gingercread man is a crossing
