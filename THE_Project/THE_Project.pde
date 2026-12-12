@@ -1,5 +1,8 @@
 //declare the variables
 int timer = 0;
+float rotateSpeed;
+boolean isPlaying = true;
+boolean IsWinning;//a boolean value to adjust if is win/lose
 ArrayList<Target> targets;//declare an arraylist for targets
 Ginger ginger;
 
@@ -30,9 +33,10 @@ void draw(){
   circle(300, 300, 500); 
   
   //rotation
+  rotateSpeed = 100.0;
   pushMatrix();
   translate(width/2, height/2);
-  rotate(frameCount/100.0);
+  rotate(frameCount/rotateSpeed);
   
   //display the gingerbreadman
   ginger.display();
@@ -43,15 +47,6 @@ void draw(){
   }
   
   popMatrix();
-  
-  //check the position of win/lose condition pop window
-  fill(255, 219, 139);
-  rect(300, 300, 450, 200);
-  fill(255, 0, 0);
-  textSize(60);
-  textAlign(CENTER, CENTER);
-  text("Merry Christmas!", width / 2, height/2 - 50);
-  text("score:", width / 2 - 100, height/2 + 50);
 }
 
 //if the mouse clicked the target, the target disappear

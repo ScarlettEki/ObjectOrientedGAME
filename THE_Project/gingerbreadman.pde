@@ -1,7 +1,7 @@
 class Ginger {
   //use the PVector for the position and velocity
   PVector position;
-  //PVector velocity;
+  PVector screenPos;
   
   //constructer
   Ginger() {
