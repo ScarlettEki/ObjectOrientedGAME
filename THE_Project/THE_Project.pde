@@ -3,6 +3,11 @@ int timer = 0;
 ArrayList<Target> targets;//declare an arraylist for targets
 float rotateSpeed;
 Ginger ginger;
+boolean IsWinning = true;
+boolean IsPlaying;//the game statement
+PopWindow win;
+PopWindow lose;
+int level = 1;
 
 //my assignment setup
 void setup(){
@@ -17,6 +22,12 @@ void setup(){
     Target t = new Target();
     targets.add(t);
   }
+  //declare the popwindows
+  lose = new PopWindow("You Lose");
+  win = new PopWindow("Merry Christmas");
+  
+  //the gamestatement
+  
 }
 
 void draw(){
@@ -32,7 +43,11 @@ void draw(){
   
   //rotation
   pushMatrix();
-  rotateSpeed = 100.0;
+  if (level == 1){
+    rotateSpeed = 150.0;
+  } else if (level == 2){
+    rotateSpeed = 100.0;
+  }
   translate(width/2, height/2);
   rotate(frameCount/rotateSpeed);
   
@@ -43,10 +58,18 @@ void draw(){
   for (int i = 0; i < targets.size(); i++) {
     targets.get(i).display();
   }
-  
   popMatrix();
   
-  //draw the gun
+  //the winning condition
+  if (IsPlaying == true && targets.size() == 0) {
+    IsWinning = true;
+  }
+  
+  
+  //display different popwindow in different states
+  if (IsWinning == false){
+    lose.display();
+  }
 }
 
 //if the mouse clicked the target, the target disappear
@@ -55,5 +78,8 @@ void mouseClicked() {
     if (targets.get(i).IsMouseOver() == true) {
       targets.remove(i);
     }
+  }
+  if (ginger.IsMouseOver() == true){
+    IsWinning = false;
   }
 }
