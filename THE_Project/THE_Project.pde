@@ -1,5 +1,6 @@
+PImage Christmas;//adding an background image to make it looks better!
+
 //declare the variables
-int timer = 0;
 float rotateSpeed;
 boolean isPlaying = true;
 boolean IsWinning;//a boolean value to adjust if is win/lose
@@ -20,6 +21,10 @@ int scorelog;
 void setup(){
   //make the canva
   size(600, 600);
+  
+  //the christmas background
+  imageMode(CENTER);
+  Christmas = loadImage("Christmas background.jpeg");
   
   //declare the gingerbread man
   ginger = new Ginger();
@@ -60,8 +65,8 @@ void restart(int chosedlevel){
 void drawBG(){
   //initializing the structure and shapes, build a foundation for making objects
     noStroke();
-    //decorate the background
     
+    //the plate
     fill(178, 141, 83);
     circle(300, 300, 500); 
     
@@ -88,18 +93,23 @@ void drawBG(){
   
 void draw(){
   background(33, 95, 50);
+  noStroke();
+  //decorate the background
+  image(Christmas, 300, 300);
+    
   //the play statement
   if (IsPlaying == 0){
     //setup the backgroud
     drawBG();
+    fill(255);
+    textSize(60);
+    textAlign(CENTER, CENTER);
+    text(scorelog, width - 25, height - 25);
     
     //the winning condition
     if (IsPlaying == 0 && targets.size() == 0) {
       IsPlaying = 1;
-    }
-    
-    
-    
+    }    
   }else {
     //the level buttons
     easygreen.display();
