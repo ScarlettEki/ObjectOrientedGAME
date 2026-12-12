@@ -25,20 +25,20 @@ class Target {
     }
   }
   //  calculate real position on the canvas
-  PVector getScreenPosition() {
+  PVector getRealPosition() {//PVector / reference. (n.d.). Retrieved from https://processing.org/reference/PVector.html
     float angle = frameCount / 100.0;
     float cosA = cos(angle);
     float sinA = sin(angle);
 
     float realx = width / 2 + (position.x * cosA - position.y * sinA);
-    float realy = height / 2 + (position.x * sinA + position.y * cosA);
+    float realy = height / 2 + (position.x * sinA + position.y * cosA);//Rotation Formula — Definition, Formula & Examples. (n.d.). Retrieved from https://www.mathwords.com/r/rotation_formula.htm
 
     return new PVector(realx, realy);
   }//structure idea from the inclass practice lunar lander/escape maze
   
   //ismouseover, adjust if the mouse is over the target
   boolean IsMouseOver() {
-    PVector realPos = getScreenPosition();
+    PVector realPos = getRealPosition();
     if (mouseX > realPos.x - size/2 && mouseX < realPos.x + size/2 && mouseY > realPos.y - size/2 && mouseY < realPos.y + size/2) {
       return true;
     } else {
