@@ -1,10 +1,7 @@
 class Ginger {
   //use the PVector for the position and velocity
   PVector position;
-<<<<<<< HEAD
-  PVector screenPos;
-=======
->>>>>>> difficultylevelOVO
+
   
   //constructer
   Ginger() {

@@ -4,7 +4,6 @@ float rotateSpeed;
 boolean isPlaying = true;
 boolean IsWinning;//a boolean value to adjust if is win/lose
 ArrayList<Target> targets;//declare an arraylist for targets
-float rotateSpeed;
 Ginger ginger;
 PopWindow win;
 PopWindow lose;
@@ -13,6 +12,9 @@ Button easygreen;//level choice buttons
 Button hardred;
 int level = 1;
 int targetsCount = 10;//set the amout of target
+
+//make an Variable for score
+int scorelog;
 
 //my assignment setup
 void setup(){
@@ -40,7 +42,9 @@ void setup(){
 //use a function to restart the game
 void restart(int chosedlevel){
   level = chosedlevel;//use the chosed level
-  drawBG();//clear the background, reset the targets by overlay
+  targets.clear();//https://processing.org/reference/clear_.html
+  //surprise that this would be working....
+  //clear the background, reset the targets by overlay
   
   //erase all the targets on the canvas and add new targets 
   for (int i = 0; i < targetsCount; i++) {
@@ -48,13 +52,13 @@ void restart(int chosedlevel){
   }
 
   IsPlaying = 0;//set the gamemode back to playing
+  scorelog = 0;//initialize the score
 }
 
   
 //make a function to draw the background
 void drawBG(){
   //initializing the structure and shapes, build a foundation for making objects
-    background(33, 95, 50);
     noStroke();
     //decorate the background
     
@@ -83,7 +87,7 @@ void drawBG(){
 
   
 void draw(){
-  
+  background(33, 95, 50);
   //the play statement
   if (IsPlaying == 0){
     //setup the backgroud
@@ -116,6 +120,7 @@ void mouseClicked() {
   for (int i = targets.size() - 1; i >= 0; i--) {
     if (targets.get(i).IsMouseOver() == true) {
       targets.remove(i);
+      scorelog += 1;
     }
   }
   
