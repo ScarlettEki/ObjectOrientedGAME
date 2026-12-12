@@ -69,15 +69,17 @@ void draw(){
     }
     
     
+    
+  }else {//the level buttons
+    easygreen.display();
+    hardred.display();
+    
     //display different popwindow in different states
     if (IsPlaying == 2){
       lose.display();
     }else if(IsPlaying == 1){
       win.display();
     }
-  }else {//the level buttons
-    easygreen.display();
-    hardred.display();
   }
 }
 
