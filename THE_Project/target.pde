@@ -26,7 +26,7 @@ class Target {
   }
   //  calculate real position on the canvas
   PVector getRealPosition() {//PVector / reference. (n.d.). Retrieved from https://processing.org/reference/PVector.html
-    float angle = frameCount / 100.0;
+    float angle = frameCount / rotateSpeed;
     float cosA = cos(angle);
     float sinA = sin(angle);
 
