@@ -26,15 +26,17 @@ class Target {
   }
   //  calculate real position on the canvas
   PVector getRealPosition() {//PVector / reference. (n.d.). Retrieved from https://processing.org/reference/PVector.html
-    float angle = frameCount / rotateSpeed;
+    float angle = frameCount/rotateSpeed;
     float cosA = cos(angle);
     float sinA = sin(angle);
-
-    float realx = width / 2 + (position.x * cosA - position.y * sinA);
-    float realy = height / 2 + (position.x * sinA + position.y * cosA);//Rotation Formula — Definition, Formula & Examples. (n.d.). Retrieved from https://www.mathwords.com/r/rotation_formula.htm
+    //calculate the realy position
+    float realx = width/2 + (position.x * cosA - position.y * sinA);
+    float realy = height/2 + (position.x * sinA + position.y * cosA);//Rotation Formula — Definition, Formula & Examples. (n.d.). Retrieved from https://www.mathwords.com/r/rotation_formula.htm
 
     return new PVector(realx, realy);
-  }//structure idea from the inclass practice lunar lander/escape maze
+  }
+  //structure idea from the inclass practice lunar lander/escape maze
+  //The Coding Train. (2015, July 28). 1.2: PVector class - The Nature of Code [Video file]. Retrieved from https://www.youtube.com/watch?v=7nTLzLf7jUg
   
   //ismouseover, adjust if the mouse is over the target
   boolean IsMouseOver() {
