@@ -4,7 +4,7 @@ ArrayList<Target> targets;//declare an arraylist for targets
 float rotateSpeed;
 Ginger ginger;
 boolean IsWinning = true;
-boolean IsPlaying;//the game statement
+boolean IsPlaying = true;//the game statement
 PopWindow win;
 PopWindow lose;
 int level = 1;
@@ -32,54 +32,67 @@ void setup(){
 
 void draw(){
   
-  //setup the backgroud
-  //initializing the structure and shapes, build a foundation for making objects
-  background(33, 95, 50);
-  noStroke();
-  //decorate the background
-  
-  fill(178, 141, 83);
-  circle(300, 300, 500); 
-  
-  //rotation
-  pushMatrix();
-  if (level == 1){
-    rotateSpeed = 150.0;
-  } else if (level == 2){
-    rotateSpeed = 100.0;
-  }
-  translate(width/2, height/2);
-  rotate(frameCount/rotateSpeed);
-  
-  //display the gingerbreadman
-  ginger.display();
-  
-  //add targets into the arraylist
-  for (int i = 0; i < targets.size(); i++) {
-    targets.get(i).display();
-  }
-  popMatrix();
-  
-  //the winning condition
-  if (IsPlaying == true && targets.size() == 0) {
-    IsWinning = true;
-  }
-  
-  
-  //display different popwindow in different states
-  if (IsWinning == false){
-    lose.display();
+  //the play statement
+  if (isPlaying == true){
+    //setup the backgroud
+    //initializing the structure and shapes, build a foundation for making objects
+    background(33, 95, 50);
+    noStroke();
+    //decorate the background
+    
+    fill(178, 141, 83);
+    circle(300, 300, 500); 
+    
+    //rotation
+    pushMatrix();
+    if (level == 1){
+      rotateSpeed = 150.0;
+    } else if (level == 2){
+      rotateSpeed = 100.0;
+    }
+    translate(width/2, height/2);
+    rotate(frameCount/rotateSpeed);
+    
+    //display the gingerbreadman
+    ginger.display();
+    
+    //add targets into the arraylist
+    for (int i = 0; i < targets.size(); i++) {
+      targets.get(i).display();
+    }
+    popMatrix();
+    
+    //the winning condition
+    if (IsPlaying == true && targets.size() == 0) {
+      IsWinning = true;
+    }
+    
+    
+    //display different popwindow in different states
+    if (IsWinning == false){
+      lose.display();
+    }else if(IsWinning == true){
+      win.display();
+    }
   }
 }
 
 //if the mouse clicked the target, the target disappear
 void mouseClicked() {
+  //eliminate the target when clicked
   for (int i = targets.size() - 1; i >= 0; i--) {
     if (targets.get(i).IsMouseOver() == true) {
       targets.remove(i);
     }
   }
+  
+  //the lose condition
   if (ginger.IsMouseOver() == true){
     IsWinning = false;
   }
 }
+
+//the button actions
+void mousePressed(){
+  //chose different game level
+  
