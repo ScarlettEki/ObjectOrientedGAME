@@ -1,6 +1,7 @@
 //declare the variables
 int timer = 0;
 ArrayList<Target> targets;//declare an arraylist for targets
+float rotateSpeed;
 Ginger ginger;
 
 //my assignment setup
@@ -31,8 +32,9 @@ void draw(){
   
   //rotation
   pushMatrix();
+  rotateSpeed = 100.0;
   translate(width/2, height/2);
-  rotate(frameCount/100.0);
+  rotate(frameCount/rotateSpeed);
   
   //display the gingerbreadman
   ginger.display();

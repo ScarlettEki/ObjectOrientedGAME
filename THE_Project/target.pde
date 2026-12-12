@@ -2,12 +2,16 @@ class Target {
   PVector position;
   float size;
   color col;
+  //PVector realPos;
+  //float angle;
   
   //constructor
   Target () {
     position =  new PVector(random(50 - 300, 550 - 300), random(50 - 300, 550 - 300));
     size =  random(30, 50);
     col =  color(random(255), random(255), random(255));
+    //angle = frameCount/rotateSpeed;
+    //realPos = new PVector(width/2+(cos(angle)*position.x - sin(angle)*position.y), height/2 + (sin(angle)*position.x + position.y*cos(angle)));
   }
   
   //display function
@@ -20,10 +24,22 @@ class Target {
       ellipse(position.x, position.y, size, size);
     }
   }
+  //  calculate real position on the canvas
+  PVector getScreenPosition() {
+    float angle = frameCount / 100.0;
+    float cosA = cos(angle);
+    float sinA = sin(angle);
+
+    float realx = width / 2 + (position.x * cosA - position.y * sinA);
+    float realy = height / 2 + (position.x * sinA + position.y * cosA);
+
+    return new PVector(realx, realy);
+  }//structure idea from the inclass practice lunar lander/escape maze
   
   //ismouseover, adjust if the mouse is over the target
   boolean IsMouseOver() {
-    if (mouseX > position.x - size/2 + 300 && mouseX < position.x + size/2 + 300 && mouseY > position.y - size/2 + 300 && mouseY < position.y + size/2 + 300) {
+    PVector realPos = getScreenPosition();
+    if (mouseX > realPos.x - size/2 && mouseX < realPos.x + size/2 && mouseY > realPos.y - size/2 && mouseY < realPos.y + size/2) {
       return true;
     } else {
       return false;
