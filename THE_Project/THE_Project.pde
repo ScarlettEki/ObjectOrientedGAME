@@ -44,7 +44,14 @@ void draw(){
   
   popMatrix();
   
-  //draw the gun
+  //check the position of win/lose condition pop window
+  fill(255, 219, 139);
+  rect(300, 300, 450, 200);
+  fill(255, 0, 0);
+  textSize(60);
+  textAlign(CENTER, CENTER);
+  text("Merry Christmas!", width / 2, height/2 - 50);
+  text("score:", width / 2 - 100, height/2 + 50);
 }
 
 //if the mouse clicked the target, the target disappear
