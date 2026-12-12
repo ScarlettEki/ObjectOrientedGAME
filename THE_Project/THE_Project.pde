@@ -9,6 +9,7 @@ int IsPlaying = 0; // winningstatement; 1 is winning; 2 is losing; 0 is playing
 Button easygreen;//level choice buttons
 Button hardred;
 int level = 1;
+int targetsCount = 10;//set the amout of target
 
 //my assignment setup
 void setup(){
@@ -30,16 +31,16 @@ void setup(){
   easygreen = new Button(150, 450, 150, 75, color(0, 255, 0));
   hardred = new Button(450, 450, 150, 75, color(255, 0, 0));
   
-  //use restart to set the level
-  restart(level);//also the initial setup
+  restart(level);//initial the game
 }
 
 //use a function to restart the game
 void restart(int chosedlevel){
   level = chosedlevel;//use the chosed level
+  drawBG();//clear the background, reset the targets by overlay
   
   //erase all the targets on the canvas and add new targets 
-  for (int i = 0; i < targets.size(); i++) {
+  for (int i = 0; i < targetsCount; i++) {
     targets.add(new Target());
   }
 
