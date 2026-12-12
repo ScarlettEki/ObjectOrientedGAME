@@ -1,3 +1,4 @@
+//Merry christmas!!
 PImage Christmas;//adding an background image to make it looks better!
 
 //declare the variables
