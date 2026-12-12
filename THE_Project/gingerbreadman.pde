@@ -5,7 +5,6 @@ class Ginger {
   //constructer
   Ginger() {
     position = new PVector(width/2 - 300, height/2 - 300);
-    //velocity = new PVector(
   }
   
   //display function
